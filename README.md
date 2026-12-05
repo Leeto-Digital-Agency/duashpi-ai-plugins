@@ -14,7 +14,7 @@ which is why CI does not test the live server.
 | Platform | Package | How people get it |
 |---|---|---|
 | ChatGPT | `openai/` (`plugin.json`, `mcp.json`, `assets/`), released as `duashpi-chatgpt-<version>.zip` | The Plugins directory, once OpenAI approves the zip |
-| Claude (claude.ai, desktop, mobile) | `claude/` (`.claude-plugin/plugin.json`, `.mcp.json`, `README.md`, `logo.png`), released as `duashpi-claude-<version>.zip` | Upload plugin, or the directory once Anthropic approves it |
+| Claude (claude.ai, desktop, mobile) | `claude/` (`.claude-plugin/plugin.json`, `.mcp.json`, `README.md`; no images, which the directory refuses), released as `duashpi-claude-<version>.zip` | Upload plugin, or the directory once Anthropic approves it |
 
 ## Releasing
 

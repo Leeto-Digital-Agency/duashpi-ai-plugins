@@ -104,8 +104,8 @@ const claudeServers = Object.values(claudeMcp.mcpServers ?? {});
 if (claudeServers.length !== 1 || claudeServers[0].type !== 'http' || claudeServers[0].url !== url) {
   fail(`claude/.mcp.json must declare one server of type http at ${url}`);
 }
-if (!claude.icon?.startsWith('./') || !existsSync(join(root, 'claude', claude.icon))) {
-  fail(`claude icon ${claude.icon} must be a ./ path to a file in claude/`);
+if (claude.icon !== undefined) {
+  fail('claude/ must hold no images: the directory refused the plugin for an icon it does not need');
 }
 for (const key of ['supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl']) {
   https(`claude ${key}`, claude[key]);

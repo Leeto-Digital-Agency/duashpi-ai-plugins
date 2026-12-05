@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "duashpi",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Search homes, land and commercial property for sale and rent in Albania on duashpi.al.",
   "author": {
     "name": "DuaShpi",
