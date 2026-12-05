@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "duashpi",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Search homes, land and commercial property for sale and rent in Albania on duashpi.al.",
   "author": {
     "name": "DuaShpi",
@@ -10,6 +10,7 @@
   },
   "homepage": "https://duashpi.al",
   "repository": "https://github.com/Leeto-Digital-Agency/duashpi-ai-plugins",
+  "license": "MIT",
   "keywords": ["real estate", "property", "apartments", "rent", "albania", "tirana"],
   "extensions": {
     "com.openai": {

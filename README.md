@@ -52,8 +52,7 @@ NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem" MCP_URL=https://listings.test
 3. **Claude:** to use it yourself, upload `duashpi-claude-<version>.zip` from the latest release at
    claude.ai/customize/plugins (Add, then Upload plugin), then connect DuaShpi under the plugin's Connectors. To list
    it, go to claude.ai/directory/manage, choose Submit new, then Plugin bundle, with this repository and the
-   `claude/` folder; it is reviewed before it goes live. The directory also asks for a license, which this repository
-   does not have yet.
+   `claude/` folder; it is reviewed before it goes live (set the plugin path to `claude`).
 
 ### Review test cases
 
