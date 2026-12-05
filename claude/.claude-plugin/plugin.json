@@ -1,0 +1,18 @@
+{
+  "name": "duashpi",
+  "displayName": "DuaShpi",
+  "version": "1.0.2",
+  "description": "Search homes, land and commercial property for sale and rent in Albania on duashpi.al, with listing cards and a map.",
+  "author": {
+    "name": "DuaShpi",
+    "email": "duashpi@gmail.com",
+    "url": "https://duashpi.al"
+  },
+  "homepage": "https://duashpi.al",
+  "repository": "https://github.com/Leeto-Digital-Agency/duashpi-ai-plugins",
+  "keywords": ["real estate", "property", "apartments", "rent", "albania", "tirana"],
+  "icon": "./logo.png",
+  "supportUrl": "https://duashpi.al/en/about-us",
+  "privacyPolicyUrl": "https://duashpi.al/en/privacy-policy",
+  "termsOfServiceUrl": "https://duashpi.al/en/terms-of-service"
+}

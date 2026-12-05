@@ -14,13 +14,14 @@ which is why CI does not test the live server.
 | Platform | Package | How people get it |
 |---|---|---|
 | ChatGPT | `openai/` (`plugin.json`, `mcp.json`, `assets/`), released as `duashpi-chatgpt-<version>.zip` | The Plugins directory, once OpenAI approves the zip |
-| Claude (claude.ai, desktop, mobile) | none: the connector is the MCP URL | The Connectors directory, once Anthropic approves it |
+| Claude (claude.ai, desktop, mobile) | `claude/` (`.claude-plugin/plugin.json`, `.mcp.json`, `README.md`, `logo.png`), released as `duashpi-claude-<version>.zip` | Upload plugin, or the directory once Anthropic approves it |
 
 ## Releasing
 
-1. Change what you need and raise `version` in `openai/plugin.json`.
+1. Change what you need and raise `version` in `openai/plugin.json` and `claude/.claude-plugin/plugin.json` (the
+   check fails when they differ).
 2. Push to `main`. The workflow checks the manifest and publishes the GitHub release `v<version>` with the ChatGPT
-   zip attached. A push that does not change the version releases nothing.
+   and Claude zips attached. A push that does not change the version releases nothing.
 3. Upload the zip at platform.openai.com/plugins: OpenAI has no upload API.
 
 A change to the MCP server's tools needs no release: OpenAI rescans the server daily and Claude reads the tools on
@@ -47,7 +48,11 @@ NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem" MCP_URL=https://listings.test
    plain text at `https://duashpi.al/.well-known/openai-apps-challenge`, which the portal does not serve yet. Fill in
    Review details (test cases below, a demo video and the support email) and submit; publish after approval. Check
    the `category` the portal offers: `Lifestyle` is a guess.
-3. **Claude:** at claude.ai/directory/manage, choose Submit new, then MCP connector, with `https://duashpi.al/mcp`.
+3. **Claude:** to use it yourself, upload `duashpi-claude-<version>.zip` from the latest release at
+   claude.ai/customize/plugins (Add, then Upload plugin), then connect DuaShpi under the plugin's Connectors. To list
+   it, go to claude.ai/directory/manage, choose Submit new, then Plugin bundle, with this repository and the
+   `claude/` folder; it is reviewed before it goes live. The directory also asks for a license, which this repository
+   does not have yet.
 
 ### Review test cases
 

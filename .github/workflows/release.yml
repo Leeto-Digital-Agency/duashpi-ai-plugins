@@ -43,15 +43,15 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           if gh release view "v$version" > /dev/null 2>&1; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "v$version is already released: raise the version in openai/plugin.json to release."
+            echo "v$version is already released: raise the version in openai/plugin.json and claude/.claude-plugin/plugin.json to release."
           fi
       - name: Release
         if: steps.version.outputs.exists != 'true'
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          zip_path=$(bash scripts/package.sh)
-          gh release create "v$VERSION" "$zip_path" \
+          bash scripts/package.sh
+          gh release create "v$VERSION" dist/*.zip \
             --title "v$VERSION" \
             --generate-notes \
             --target "$GITHUB_SHA"

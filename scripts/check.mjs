@@ -91,6 +91,30 @@ if (!ui.composerIcon || !ui.logo) {
   fail('interface.composerIcon and interface.logo are required');
 }
 
+const claude = read('claude/.claude-plugin/plugin.json');
+const claudeMcp = read('claude/.mcp.json');
+if (claude.version !== version) {
+  fail(`claude/.claude-plugin/plugin.json version ${claude.version} differs from ${version}: bump both manifests`);
+}
+if (claude.name !== openai.name) {
+  fail(`claude/.claude-plugin/plugin.json name ${claude.name} differs from ${openai.name}`);
+}
+within('claude displayName', claude.displayName, 30);
+const claudeServers = Object.values(claudeMcp.mcpServers ?? {});
+if (claudeServers.length !== 1 || claudeServers[0].type !== 'http' || claudeServers[0].url !== url) {
+  fail(`claude/.mcp.json must declare one server of type http at ${url}`);
+}
+if (!claude.icon?.startsWith('./') || !existsSync(join(root, 'claude', claude.icon))) {
+  fail(`claude icon ${claude.icon} must be a ./ path to a file in claude/`);
+}
+for (const key of ['supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl']) {
+  https(`claude ${key}`, claude[key]);
+}
+const claudeReadme = existsSync(join(root, 'claude/README.md')) ? readFileSync(join(root, 'claude/README.md'), 'utf8') : '';
+if (claudeReadme.split(/\s+/).filter(Boolean).length < 40) {
+  fail('claude/README.md must have at least 40 words: it becomes the listing description');
+}
+
 if (process.argv.includes('--live') && errors.length === 0) {
   await checkServer(process.env.MCP_URL ?? url);
 }
