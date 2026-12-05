@@ -22,7 +22,8 @@ which is why CI does not test the live server.
    check fails when they differ).
 2. Push to `main`. The workflow checks the manifest and publishes the GitHub release `v<version>` with the ChatGPT
    and Claude zips attached. A push that does not change the version releases nothing.
-3. Upload the zip at platform.openai.com/plugins: OpenAI has no upload API.
+3. Upload the ChatGPT zip at platform.openai.com/plugins (OpenAI has no upload API) and the Claude zip at
+   claude.ai/customize/plugins.
 
 A change to the MCP server's tools needs no release: OpenAI rescans the server daily and Claude reads the tools on
 every connection.
