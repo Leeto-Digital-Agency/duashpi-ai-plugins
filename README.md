@@ -4,7 +4,7 @@ Search homes, land and commercial property for sale and rent in Albania from ins
 Both use the same remote MCP server, `https://duashpi.al/mcp` (no sign-in, read-only), which lives in the
 listings portal (`Controller\Api\Chat\McpController`). The model passes the user's language (`sq`, `en`, `it`) to
 every call, so titles, labels and links come back in it; without one the server answers in Albanian. Its tools and
-widget change with the site's deploys; this repository only holds what the stores need to list it.
+widget change with the site's deploys; this repository only holds what the stores need to list it. The server's documentation is [docs/mcp.md](docs/mcp.md).
 
 `/mcp` answers only OpenAI's and Anthropic's servers: Cloudflare blocks every other address (see "ChatGPT and Claude
 apps" in the portal's `AGENTS.md`). So the apps work in ChatGPT and Claude chats only. Clients that connect from the
