@@ -1,35 +1,37 @@
-# DuaShpi for ChatGPT, Claude and Gemini
+# DuaShpi for ChatGPT and Claude
 
-Search homes, land and commercial property for sale and rent in Albania from inside ChatGPT, Claude and Gemini.
-Every package points at the same remote MCP server, `https://duashpi.al/en/mcp` (no sign-in, read-only), which
-lives in the listings portal (`Controller\Api\Chat\McpController`). Its tools and widget change with the site's
-deploys; this repository only holds what each platform needs to list and install it.
+Search homes, land and commercial property for sale and rent in Albania from inside ChatGPT and Claude chats.
+Both use the same remote MCP server, `https://duashpi.al/en/mcp` (no sign-in, read-only), which lives in the
+listings portal (`Controller\Api\Chat\McpController`). Its tools and widget change with the site's deploys; this
+repository only holds what the stores need to list it.
+
+`/mcp` answers only OpenAI's and Anthropic's servers: Cloudflare blocks every other address (see "ChatGPT and Claude
+apps" in the portal's `AGENTS.md`). So the apps work in ChatGPT and Claude chats only. Clients that connect from the
+user's own computer — Claude Code, Codex CLI, Gemini CLI, MCP Inspector — are blocked, and so are GitHub's runners,
+which is why CI does not test the live server.
 
 | Platform | Package | How people get it |
 |---|---|---|
-| ChatGPT (and Codex) | `openai/` (`plugin.json`, `mcp.json`, `assets/`), released as `duashpi-chatgpt-<version>.zip` | The Plugins directory, once OpenAI approves the zip |
-| Claude Code | `claude/` plugin, listed by `.claude-plugin/marketplace.json` | `/plugin marketplace add Leeto-Digital-Agency/duashpi-ai-plugins`, then `/plugin install duashpi@duashpi` |
+| ChatGPT | `openai/` (`plugin.json`, `mcp.json`, `assets/`), released as `duashpi-chatgpt-<version>.zip` | The Plugins directory, once OpenAI approves the zip |
 | Claude (claude.ai, desktop, mobile) | none: the connector is the MCP URL | The Connectors directory, once Anthropic approves it |
-| Gemini CLI | `gemini-extension.json` and `GEMINI.md` at the root | `gemini extensions install https://github.com/Leeto-Digital-Agency/duashpi-ai-plugins`, and the extensions gallery |
 
 ## Releasing
 
-1. Change what you need, then raise `version` in all four places: `openai/plugin.json`,
-   `claude/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and `gemini-extension.json`.
-2. Push to `main`. The workflow checks the manifests, checks that the live server answers `initialize`,
-   `tools/list` and a search, builds the ChatGPT zip and publishes the GitHub release `v<version>` with it attached.
-   A push that does not change the version releases nothing.
-3. Claude Code and Gemini CLI users get the new version from GitHub (`/plugin marketplace update`,
-   `gemini extensions update`). ChatGPT needs the new zip uploaded by hand (step 3 below): OpenAI has no upload API.
+1. Change what you need and raise `version` in `openai/plugin.json`.
+2. Push to `main`. The workflow checks the manifest and publishes the GitHub release `v<version>` with the ChatGPT
+   zip attached. A push that does not change the version releases nothing.
+3. Upload the zip at platform.openai.com/plugins: OpenAI has no upload API.
 
-A change to the MCP server's tools needs no release here: OpenAI rescans the server daily, and Claude and Gemini
-read the tools on every connection.
+A change to the MCP server's tools needs no release: OpenAI rescans the server daily and Claude reads the tools on
+every connection.
 
-Check locally before pushing:
+Check before pushing:
 
 ```bash
 node scripts/check.mjs
 ```
+
+The live check runs against the local portal (production refuses this machine):
 
 ```bash
 NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem" MCP_URL=https://listings.test/en/mcp node scripts/check.mjs --live
@@ -37,20 +39,14 @@ NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem" MCP_URL=https://listings.test
 
 ## One-time listings (by hand)
 
-Each store reviews a listing the first time, and after that only for metadata changes.
-
-1. **The server must be live.** Deploy the listings portal with `/mcp`, and exempt `/mcp` from Cloudflare's bot
-   challenge (see "ChatGPT and Claude apps" in the portal's `AGENTS.md`). The release workflow fails until it answers.
-2. **Gemini gallery:** add the `gemini-cli-extension` topic to this repository. The gallery crawls public
-   repositories with that topic and a root `gemini-extension.json` daily; there is no form.
-3. **ChatGPT:** at platform.openai.com/plugins, choose the verified developer identity, upload the zip from the
+1. **The server must be live:** deploy the listings portal with `/mcp`, set up the Cloudflare list and rules from
+   its `AGENTS.md`, and run `php bin/console security:sync-mcp-clients` once.
+2. **ChatGPT:** at platform.openai.com/plugins, choose the verified developer identity, upload the zip from the
    latest release, then connect the MCP server under MCPs. Domain verification asks for a token to be served as
    plain text at `https://duashpi.al/.well-known/openai-apps-challenge`, which the portal does not serve yet. Fill in
    Review details (test cases below, a demo video and the support email) and submit; publish after approval. Check
    the `category` the portal offers: `Lifestyle` is a guess.
-4. **Claude:** at claude.ai/directory/manage, choose Submit new, then MCP connector, with
-   `https://duashpi.al/en/mcp`. Submitting the Claude Code plugin from this repository is a separate option on the
-   same page.
+3. **Claude:** at claude.ai/directory/manage, choose Submit new, then MCP connector, with `https://duashpi.al/en/mcp`.
 
 ### Review test cases
 

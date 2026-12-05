@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "duashpi": {
-      "type": "http",
-      "url": "https://duashpi.al/en/mcp"
-    }
-  }
-}

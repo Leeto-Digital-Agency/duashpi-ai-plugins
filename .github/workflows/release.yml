@@ -43,11 +43,8 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           if gh release view "v$version" > /dev/null 2>&1; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "v$version is already released: bump the version in every manifest to release."
+            echo "v$version is already released: raise the version in openai/plugin.json to release."
           fi
-      - name: Check the live MCP server
-        if: steps.version.outputs.exists != 'true'
-        run: node scripts/check.mjs --live
       - name: Release
         if: steps.version.outputs.exists != 'true'
         env:

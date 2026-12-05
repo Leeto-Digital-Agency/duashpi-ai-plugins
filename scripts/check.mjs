@@ -25,26 +25,10 @@ const https = (label, value) => {
 
 const openai = read('openai/plugin.json');
 const openaiMcp = read('openai/mcp.json');
-const claude = read('claude/.claude-plugin/plugin.json');
-const claudeMcp = read('claude/.mcp.json');
-const marketplace = read('.claude-plugin/marketplace.json');
-const gemini = read('gemini-extension.json');
 
-const listed = (marketplace.plugins ?? []).find(plugin => plugin.name === claude.name);
-const versions = {
-  'openai/plugin.json': openai.version,
-  'claude/.claude-plugin/plugin.json': claude.version,
-  '.claude-plugin/marketplace.json': listed?.version,
-  'gemini-extension.json': gemini.version,
-};
 const version = openai.version;
 if (!/^\d+\.\d+\.\d+$/.test(version ?? '')) {
   fail('openai/plugin.json version must be a semantic version (x.y.z)');
-}
-for (const [file, value] of Object.entries(versions)) {
-  if (value !== version) {
-    fail(`${file} version ${value} differs from ${version}: bump every manifest together`);
-  }
 }
 
 const servers = Object.values(openaiMcp.mcpServers ?? {});
@@ -65,23 +49,9 @@ for (const key of Object.keys(servers[0] ?? {})) {
 if (servers[0]?.headers && Object.keys(servers[0].headers).length > 0) {
   fail('openai/mcp.json must not send headers (public submission rejects them)');
 }
-const urls = {
-  'claude/.mcp.json': Object.values(claudeMcp.mcpServers ?? {})[0]?.url,
-  'gemini-extension.json': Object.values(gemini.mcpServers ?? {})[0]?.httpUrl,
-};
-for (const [file, value] of Object.entries(urls)) {
-  if (value !== url) {
-    fail(`${file} points at ${value}, not ${url}`);
-  }
-}
 
 if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(openai.name ?? '') || openai.name.length > 64) {
   fail('openai/plugin.json name must be lowercase letters, digits and single hyphens, at most 64 characters');
-}
-for (const name of [claude.name, gemini.name, listed?.name]) {
-  if (name !== openai.name) {
-    fail(`plugin name ${name} differs from ${openai.name}`);
-  }
 }
 if ((openai.keywords ?? []).length > 25) {
   fail('openai/plugin.json may have at most 25 keywords');
@@ -119,15 +89,6 @@ for (const key of ['composerIcon', 'composerIconDark', 'logo', 'logoDark']) {
 }
 if (!ui.composerIcon || !ui.logo) {
   fail('interface.composerIcon and interface.logo are required');
-}
-
-if (!listed) {
-  fail(`.claude-plugin/marketplace.json does not list ${claude.name}`);
-} else if (!existsSync(join(root, listed.source, '.claude-plugin/plugin.json'))) {
-  fail(`.claude-plugin/marketplace.json source ${listed.source} has no .claude-plugin/plugin.json`);
-}
-if (gemini.contextFileName && !existsSync(join(root, gemini.contextFileName))) {
-  fail(`gemini-extension.json contextFileName ${gemini.contextFileName} does not exist`);
 }
 
 if (process.argv.includes('--live') && errors.length === 0) {

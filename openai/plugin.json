@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Search homes, land and commercial property for sale and rent in Albania on duashpi.al.",
   "author": {
-    "name": "Leeto Digital Agency",
+    "name": "DuaShpi",
     "email": "duashpi@gmail.com",
     "url": "https://duashpi.al"
   },
@@ -17,7 +17,7 @@
         "displayName": "DuaShpi",
         "shortDescription": "Property for sale and rent",
         "longDescription": "Search live listings from duashpi.al, a property marketplace in Albania: apartments, studios, houses, villas, land, offices and shops for sale and rent in Tirana, Durrës, Vlorë, Sarandë, Shkodër and every other town. Filter by city, zone, property type, price, area, bedrooms, bathrooms, furnishing and parking, and see the results as cards and on a map. Each listing links to its page on duashpi.al, where the seller's contact details are.",
-        "developerName": "Leeto Digital Agency",
+        "developerName": "DuaShpi",
         "category": "Lifestyle",
         "capabilities": ["Search property listings", "Show listings on a map", "Read listing details"],
         "websiteURL": "https://duashpi.al",
