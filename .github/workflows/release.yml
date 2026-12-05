@@ -1,0 +1,60 @@
+name: Check and release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Check the manifests
+        run: node scripts/check.mjs
+      - name: Build the ChatGPT plugin zip
+        run: bash scripts/package.sh
+
+  release:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Read the version
+        id: version
+        run: |
+          version=$(node -p "require('./openai/plugin.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "v$version is already released: bump the version in every manifest to release."
+          fi
+      - name: Check the live MCP server
+        if: steps.version.outputs.exists != 'true'
+        run: node scripts/check.mjs --live
+      - name: Release
+        if: steps.version.outputs.exists != 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          zip_path=$(bash scripts/package.sh)
+          gh release create "v$VERSION" "$zip_path" \
+            --title "v$VERSION" \
+            --generate-notes \
+            --target "$GITHUB_SHA"
