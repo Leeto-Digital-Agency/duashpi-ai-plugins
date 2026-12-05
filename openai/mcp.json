@@ -3,7 +3,7 @@
   "mcpServers": {
     "duashpi": {
       "type": "streamable-http",
-      "url": "https://duashpi.al/en/mcp"
+      "url": "https://duashpi.al/mcp"
     }
   }
 }

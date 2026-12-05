@@ -1,9 +1,10 @@
 # DuaShpi for ChatGPT and Claude
 
 Search homes, land and commercial property for sale and rent in Albania from inside ChatGPT and Claude chats.
-Both use the same remote MCP server, `https://duashpi.al/en/mcp` (no sign-in, read-only), which lives in the
-listings portal (`Controller\Api\Chat\McpController`). Its tools and widget change with the site's deploys; this
-repository only holds what the stores need to list it.
+Both use the same remote MCP server, `https://duashpi.al/mcp` (no sign-in, read-only), which lives in the
+listings portal (`Controller\Api\Chat\McpController`). The model passes the user's language (`sq`, `en`, `it`) to
+every call, so titles, labels and links come back in it; without one the server answers in Albanian. Its tools and
+widget change with the site's deploys; this repository only holds what the stores need to list it.
 
 `/mcp` answers only OpenAI's and Anthropic's servers: Cloudflare blocks every other address (see "ChatGPT and Claude
 apps" in the portal's `AGENTS.md`). So the apps work in ChatGPT and Claude chats only. Clients that connect from the
@@ -34,7 +35,7 @@ node scripts/check.mjs
 The live check runs against the local portal (production refuses this machine):
 
 ```bash
-NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem" MCP_URL=https://listings.test/en/mcp node scripts/check.mjs --live
+NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem" MCP_URL=https://listings.test/mcp node scripts/check.mjs --live
 ```
 
 ## One-time listings (by hand)
@@ -46,7 +47,7 @@ NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem" MCP_URL=https://listings.test
    plain text at `https://duashpi.al/.well-known/openai-apps-challenge`, which the portal does not serve yet. Fill in
    Review details (test cases below, a demo video and the support email) and submit; publish after approval. Check
    the `category` the portal offers: `Lifestyle` is a guess.
-3. **Claude:** at claude.ai/directory/manage, choose Submit new, then MCP connector, with `https://duashpi.al/en/mcp`.
+3. **Claude:** at claude.ai/directory/manage, choose Submit new, then MCP connector, with `https://duashpi.al/mcp`.
 
 ### Review test cases
 
